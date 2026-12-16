@@ -279,3 +279,33 @@ index a9f3c0315..f37a58692 100644
              self._set_blacs_variables()
              self._set_scalapack_variables()
  
+diff --git a/easybuild/main.py b/easybuild/main.py
+index dda45eb00..02cb78344 100755
+--- a/easybuild/main.py
++++ b/easybuild/main.py
+@@ -472,12 +473,6 @@ def process_eb_args(eb_args, eb_go, cfg_settings, modtool, testing, init_session
+     if run_contrib_style_checks([ec['ec'] for ec in easyconfigs], options.check_contrib, options.check_style):
+         return True
+ 
+-    # verify easyconfig filenames, if desired
+-    if options.verify_easyconfig_filenames:
+-        _log.info("Verifying easyconfig filenames...")
+-        for ec in easyconfigs:
+-            verify_easyconfig_filename(ec['spec'], ec['ec'], parsed_ec=ec['ec'])
+-
+     # tweak obtained easyconfig files, if requested
+     # don't try and tweak anything if easyconfigs were generated, since building a full dep graph will fail
+     # if easyconfig files for the dependencies are not available
+@@ -486,6 +481,12 @@ def process_eb_args(eb_args, eb_go, cfg_settings, modtool, testing, init_session
+     else:
+         tweak_map = None
+ 
++    # verify easyconfig filenames, if desired
++    if options.verify_easyconfig_filenames:
++        _log.info("Verifying easyconfig filenames...")
++        for ec in easyconfigs:
++            verify_easyconfig_filename(ec['spec'], ec['ec'], parsed_ec=ec['ec'])
++
+     if options.containerize:
+         # if --containerize/-C create a container recipe (and optionally container image), and stop
+         containerize(easyconfigs)
